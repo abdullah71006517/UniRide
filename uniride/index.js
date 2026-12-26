@@ -7,6 +7,7 @@ async function startApp() {
   await loadComponent("map", "sections/map.html");
   await loadComponent("nearby", "sections/nearby.html");
   await loadComponent("footer", "components/footer.html");
+  initMap();
 }
 
 startApp();
