@@ -1,0 +1,32 @@
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+.navbar .logo { font-size: 28px; font-weight: 800; color: var(--primary); }
+.navbar .logo span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+.nav-links a:hover {
+  background: var(--bg);
+  color: var(--primary);
+}

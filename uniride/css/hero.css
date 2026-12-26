@@ -1,0 +1,31 @@
+.hero {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 70px 0;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+.hero h1 { font-size: 48px; line-height: 1.15; margin-bottom: 16px; }
+.hero h1 span { color: var(--accent); }
+.hero p { opacity: 0.92; margin-bottom: 24px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .btn { background: var(--accent); color: var(--text); }
+.hero .btn-outline { border-color: #fff; color: #fff; }
+.hero-card {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.hero-card h3 { color: var(--primary); margin-top: 14px; }
+.hero-card h3:first-child { margin-top: 0; }
+.hero-card p { color: var(--muted); margin-bottom: 0; }
+@media (max-width: 800px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 36px; }
+}

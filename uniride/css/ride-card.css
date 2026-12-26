@@ -1,0 +1,24 @@
+.nearby-section { padding: 20px 0 60px; }
+.nearby-section h2 { font-size: 32px; color: var(--primary); }
+.nearby-subtitle { color: var(--muted); margin-bottom: 20px; }
+.nearby-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+.ride-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.ride-card h3 { color: var(--primary); margin-bottom: 8px; }
+.ride-card p { color: var(--muted); font-size: 14px; }
+.ride-meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+  font-weight: 600;
+}
+.empty-text { color: var(--muted); }

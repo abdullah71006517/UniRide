@@ -1,0 +1,27 @@
+.site-footer {
+  background: var(--text);
+  color: #fff;
+  padding: 48px 0 20px;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  margin-bottom: 28px;
+}
+.site-footer .logo { color: #fff; font-size: 26px; font-weight: 800; }
+.site-footer .logo span { color: var(--accent); }
+.site-footer h4 { margin-bottom: 12px; color: var(--accent); }
+.site-footer a, .site-footer p {
+  display: block;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.copyright {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 18px;
+}
