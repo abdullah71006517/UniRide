@@ -7,9 +7,14 @@ let userLocation = null;
 
 // Demo ride, pore API theke asbe
 const demoRides = [
-  { host: "Ruhid", from: "Banani", to: "Southeast University", time: "8:30 AM", seat: 2, fare: 60, lat: 23.7937, lng: 90.4066 },
-  { host: "Tanha", from: "Mirpur 10", to: "Southeast University", time: "9:00 AM", seat: 3, fare: 80, lat: 23.8069, lng: 90.3687 },
-  { host: "Abdullah", from: "Uttara", to: "Southeast University", time: "8:00 AM", seat: 1, fare: 100, lat: 23.8759, lng: 90.3795 }
+  { host: "Ruhid", from: "Mohakhali Bus Stand", to: "Southeast University", time: "8:30 AM", seat: 2, fare: 30, lat: 23.7806, lng: 90.4070 },
+  { host: "Tanha", from: "Banani", to: "Southeast University", time: "9:00 AM", seat: 3, fare: 50, lat: 23.7937, lng: 90.4066 },
+  { host: "Abdullah", from: "Gulshan 1", to: "Southeast University", time: "8:00 AM", seat: 1, fare: 60, lat: 23.7808, lng: 90.4163 },
+  { host: "Sakib", from: "Farmgate", to: "Southeast University", time: "8:45 AM", seat: 2, fare: 40, lat: 23.7561, lng: 90.3872 },
+  { host: "Nusrat", from: "Kawran Bazar", to: "Southeast University", time: "9:15 AM", seat: 4, fare: 40, lat: 23.7516, lng: 90.3944 },
+  { host: "Arif", from: "Tejgaon", to: "Southeast University", time: "8:15 AM", seat: 2, fare: 30, lat: 23.7639, lng: 90.3929 },
+  { host: "Mim", from: "Niketon", to: "Southeast University", time: "9:30 AM", seat: 3, fare: 50, lat: 23.7733, lng: 90.4143 },
+  { host: "Hasan", from: "Uttara", to: "Southeast University", time: "7:45 AM", seat: 2, fare: 100, lat: 23.8759, lng: 90.3795 }
 ];
 
 function distanceKm(lat1, lng1, lat2, lng2) {

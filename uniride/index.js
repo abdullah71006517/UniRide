@@ -1,4 +1,5 @@
 import { loadComponent } from "./js/core/component-loader.js";
+import { initMap } from "./js/services/map-service.js";
 
 async function startApp() {
   await loadComponent("header", "components/header.html");
