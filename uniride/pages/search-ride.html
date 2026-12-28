@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Rides - UniRide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/ride-card.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container navbar-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">U</span>Uni<span>Ride</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="search-ride.html">Find Rides</a></li>
+      <li><a href="publish-ride.html">Publish Ride</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div></nav>
+  <section class="page-hero"><div class="container"><h1>Find a Ride</h1><p>Area, seat ar fare diye tomar jonno ride khujo.</p></div></section>
+  <main class="page-section"><div class="container"><div class="search-bar">
+  <input id="search-input" type="text" placeholder="Area search koro, example: Banani">
+  <select id="seat-filter"><option value="0">All Seats</option><option value="2">2+ Seats</option><option value="3">3+ Seats</option></select>
+  <select id="fare-sort"><option value="none">Sort: Default</option><option value="low">Fare: Low to High</option><option value="high">Fare: High to Low</option></select>
+</div>
+<div id="ride-list" class="nearby-list"></div></div></main>
+  <footer class="site-footer"><div class="container"><p class="copyright">CSE472.5 Web and Internet Programming Lab, Southeast University</p></div></footer>
+  <script>
+const rides = [
+  { host: "Ruhid", from: "Mohakhali Bus Stand", to: "Southeast University", time: "8:30 AM", seat: 2, fare: 30 },
+  { host: "Tanha", from: "Banani", to: "Southeast University", time: "9:00 AM", seat: 3, fare: 50 },
+  { host: "Abdullah", from: "Gulshan 1", to: "Southeast University", time: "8:00 AM", seat: 1, fare: 60 },
+  { host: "Sakib", from: "Farmgate", to: "Southeast University", time: "8:45 AM", seat: 2, fare: 40 },
+  { host: "Nusrat", from: "Kawran Bazar", to: "Southeast University", time: "9:15 AM", seat: 4, fare: 40 },
+  { host: "Arif", from: "Tejgaon", to: "Southeast University", time: "8:15 AM", seat: 2, fare: 30 }
+];
+function showRides() {
+  const text = document.getElementById("search-input").value.toLowerCase();
+  const seat = Number(document.getElementById("seat-filter").value);
+  const sort = document.getElementById("fare-sort").value;
+  let result = rides.filter(function (ride) {
+    return ride.from.toLowerCase().includes(text) && ride.seat >= seat;
+  });
+  if (sort === "low") result.sort(function (a, b) { return a.fare - b.fare; });
+  if (sort === "high") result.sort(function (a, b) { return b.fare - a.fare; });
+  const list = document.getElementById("ride-list");
+  if (result.length === 0) { list.innerHTML = '<p class="empty-text">Kono ride paoa jay nai.</p>'; return; }
+  list.innerHTML = result.map(function (ride) {
+    return '<article class="ride-card"><div class="ride-host"><span class="host-avatar">' + ride.host[0] + '</span><div><strong>' + ride.host + '</strong><small>Verified student host</small></div></div>' +
+      '<div class="ride-route"><p><span class="route-dot"></span>' + ride.from + '</p><p><span class="route-dot to"></span>' + ride.to + '</p></div>' +
+      '<div class="ride-meta"><span>◷ ' + ride.time + '</span><span>Seat ' + ride.seat + '</span><span>৳' + ride.fare + '</span></div>' +
+      '<button class="btn request-btn" type="button">Request to Join</button></article>';
+  }).join("");
+  document.querySelectorAll(".request-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { btn.textContent = "✓ Request Sent"; btn.disabled = true; });
+  });
+}
+document.getElementById("search-input").addEventListener("input", showRides);
+document.getElementById("seat-filter").addEventListener("change", showRides);
+document.getElementById("fare-sort").addEventListener("change", showRides);
+showRides();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publish Ride - UniRide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/ride-card.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container navbar-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">U</span>Uni<span>Ride</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="search-ride.html">Find Rides</a></li>
+      <li><a href="publish-ride.html">Publish Ride</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div></nav>
+  <section class="page-hero"><div class="container"><h1>Publish a Ride</h1><p>Tomar route ar seat share kore onno student der help koro.</p></div></section>
+  <main class="page-section"><div class="container"><div class="form-card">
+  <form id="publish-form">
+    <div class="form-grid">
+      <div class="form-group"><label for="from">From</label><input id="from" required placeholder="Example: Banani"></div>
+      <div class="form-group"><label for="to">To</label><input id="to" required value="Southeast University"></div>
+      <div class="form-group"><label for="time">Time</label><input id="time" type="time" required></div>
+      <div class="form-group"><label for="seat">Available Seat</label><input id="seat" type="number" min="1" max="6" required placeholder="2"></div>
+      <div class="form-group"><label for="fare">Fare per Person (৳)</label><input id="fare" type="number" min="1" required placeholder="50"></div>
+      <div class="form-group"><label for="vehicle">Vehicle</label><select id="vehicle"><option>CNG</option><option>Car</option><option>Bike</option><option>Microbus</option></select></div>
+    </div>
+    <button class="btn" type="submit" style="width:100%">Publish Ride</button>
+    <p id="publish-message" class="form-message"></p>
+  </form>
+</div>
+<h2 style="margin:36px 0 18px">Preview</h2>
+<div id="preview" class="nearby-list"><p class="empty-text">Form submit korle ride card ekhane dekhabe.</p></div></div></main>
+  <footer class="site-footer"><div class="container"><p class="copyright">CSE472.5 Web and Internet Programming Lab, Southeast University</p></div></footer>
+  <script>
+document.getElementById("publish-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+  const time = document.getElementById("time").value;
+  const seat = document.getElementById("seat").value;
+  const fare = document.getElementById("fare").value;
+  const vehicle = document.getElementById("vehicle").value;
+  document.getElementById("preview").innerHTML =
+    '<article class="ride-card"><div class="ride-host"><span class="host-avatar">Y</span><div><strong>You</strong><small>Verified student host</small></div><span class="distance-chip">New</span></div>' +
+    '<div class="ride-route"><p><span class="route-dot"></span>' + from + '</p><p><span class="route-dot to"></span>' + to + '</p></div>' +
+    '<div class="ride-meta"><span>◷ ' + time + '</span><span>Seat ' + seat + '</span><span>৳' + fare + '</span><span>' + vehicle + '</span></div>' +
+    '<button class="btn" type="button">Published ✓</button></article>';
+  document.getElementById("publish-message").textContent = "Ride publish hoyeche (frontend demo).";
+});
+</script>
+</body>
+</html>

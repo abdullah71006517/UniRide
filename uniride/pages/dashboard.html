@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - UniRide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/ride-card.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container navbar-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">U</span>Uni<span>Ride</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="search-ride.html">Find Rides</a></li>
+      <li><a href="publish-ride.html">Publish Ride</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div></nav>
+  <section class="page-hero"><div class="container"><h1>My Dashboard</h1><p>Tomar ride, request ar fare saving ek jaygay dekho.</p></div></section>
+  <main class="page-section"><div class="container"><div class="dashboard-grid">
+  <div class="stat-card"><strong>3</strong><span>My Rides</span></div>
+  <div class="stat-card"><strong>5</strong><span>Requests Sent</span></div>
+  <div class="stat-card"><strong>৳240</strong><span>Fare Saved</span></div>
+</div>
+<div class="panel-card">
+  <h2 style="margin-bottom:8px">Incoming Requests</h2>
+  <div class="request-row"><div><strong>Tanha</strong><p>Banani → Southeast University · 9:00 AM</p></div><div><button class="btn small-btn accept-btn">Accept</button> <button class="danger-btn reject-btn">Reject</button></div></div>
+  <div class="request-row"><div><strong>Sakib</strong><p>Farmgate → Southeast University · 8:45 AM</p></div><div><button class="btn small-btn accept-btn">Accept</button> <button class="danger-btn reject-btn">Reject</button></div></div>
+  <div class="request-row"><div><strong>Nusrat</strong><p>Kawran Bazar → Southeast University · 9:15 AM</p></div><div><button class="btn small-btn accept-btn">Accept</button> <button class="danger-btn reject-btn">Reject</button></div></div>
+</div></div></main>
+  <footer class="site-footer"><div class="container"><p class="copyright">CSE472.5 Web and Internet Programming Lab, Southeast University</p></div></footer>
+  <script>
+document.querySelectorAll(".request-row").forEach(function (row) {
+  const acceptBtn = row.querySelector(".accept-btn");
+  const rejectBtn = row.querySelector(".reject-btn");
+  acceptBtn.addEventListener("click", function () {
+    acceptBtn.textContent = "Accepted ✓"; acceptBtn.disabled = true; rejectBtn.disabled = true;
+  });
+  rejectBtn.addEventListener("click", function () {
+    rejectBtn.textContent = "Rejected"; rejectBtn.disabled = true; acceptBtn.disabled = true;
+  });
+});
+</script>
+</body>
+</html>

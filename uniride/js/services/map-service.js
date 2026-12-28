@@ -42,12 +42,19 @@ function showNearbyRides() {
         .bindPopup(`<b>${ride.host}</b><br>${ride.from} to ${ride.to}<br>${ride.time} | Seat ${ride.seat} | ${ride.fare} tk`);
       rideMarkers.push(marker);
       list.innerHTML += `
-        <div class="ride-card">
-          <h3>${ride.from} to ${ride.to}</h3>
-          <p>Host: ${ride.host} | ${km.toFixed(1)} km dure</p>
-          <div class="ride-meta"><span>${ride.time}</span><span>Seat ${ride.seat}</span><span>${ride.fare} tk</span></div>
-          <button class="btn">Request to Join</button>
-        </div>`;
+        <article class="ride-card">
+          <div class="ride-host">
+            <span class="host-avatar" aria-hidden="true">${ride.host.charAt(0)}</span>
+            <div><strong>${ride.host}</strong><small>Verified student host</small></div>
+            <span class="distance-chip">${km.toFixed(1)} km</span>
+          </div>
+          <div class="ride-route">
+            <p><span class="route-dot"></span>${ride.from}</p>
+            <p><span class="route-dot to"></span>${ride.to}</p>
+          </div>
+          <div class="ride-meta"><span>◷ ${ride.time}</span><span>Seat ${ride.seat}</span><span>৳${ride.fare}</span></div>
+          <button class="btn request-btn" type="button">Request to Join</button>
+        </article>`;
     }
   });
 
@@ -56,9 +63,37 @@ function showNearbyRides() {
   }
   document.getElementById("map-status").textContent =
     `${currentRadius} km er vitore ${count} ta ride paoa gese.`;
+  list.querySelectorAll(".request-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.textContent = "✓ Request Sent";
+      btn.disabled = true;
+    });
+  });
+}
+
+function showRidePreview() {
+  const list = document.getElementById("nearby-list");
+  list.innerHTML = demoRides.map(ride => `
+    <article class="ride-card">
+      <div class="ride-host">
+        <span class="host-avatar" aria-hidden="true">${ride.host.charAt(0)}</span>
+        <div><strong>${ride.host}</strong><small>Verified student host</small></div>
+        <span class="distance-chip">Demo</span>
+      </div>
+      <div class="ride-route">
+        <p><span class="route-dot"></span>${ride.from}</p>
+        <p><span class="route-dot to"></span>${ride.to}</p>
+      </div>
+      <div class="ride-meta"><span>◷ ${ride.time}</span><span>Seat ${ride.seat}</span><span>৳${ride.fare}</span></div>
+      <button class="btn request-btn" type="button">Request to Join</button>
+    </article>`).join("");
+  list.querySelectorAll(".request-btn").forEach(btn => {
+    btn.addEventListener("click", () => { btn.textContent = "✓ Request Sent"; btn.disabled = true; });
+  });
 }
 
 export function initMap() {
+  showRidePreview();
   map = L.map("ride-map").setView([23.8103, 90.4125], 12);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "OpenStreetMap"

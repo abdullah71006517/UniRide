@@ -1,24 +1,20 @@
-.nearby-section { padding: 20px 0 60px; }
-.nearby-section h2 { font-size: 32px; color: var(--primary); }
-.nearby-subtitle { color: var(--muted); margin-bottom: 20px; }
-.nearby-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 18px;
+/* Nearby ride cards */
+.nearby-section { padding: 38px 0 76px; }
+.nearby-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.ride-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); }
+.ride-card:hover { border-color: #99d8cf; box-shadow: var(--shadow); }
+.ride-host { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.host-avatar {
+  width: 44px; height: 44px; line-height: 44px; text-align: center; border-radius: 50%;
+  background: var(--primary); color: #fff; font-weight: 800;
 }
-.ride-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
-.ride-card h3 { color: var(--primary); margin-bottom: 8px; }
-.ride-card p { color: var(--muted); font-size: 14px; }
-.ride-meta {
-  display: flex;
-  justify-content: space-between;
-  margin: 14px 0;
-  font-weight: 600;
-}
-.empty-text { color: var(--muted); }
+.ride-host small { display: block; color: var(--muted); }
+.distance-chip { margin-left: auto; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: #92400e; font-size: 12px; font-weight: 800; }
+.ride-route p { color: #334155; font-weight: 600; margin-bottom: 8px; }
+.route-dot { display: inline-block; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: var(--primary); }
+.route-dot.to { background: var(--accent); }
+.ride-meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 18px; }
+.ride-meta span { padding: 6px 10px; border-radius: 999px; background: var(--bg); color: #475569; font-size: 13px; font-weight: 700; }
+.ride-card .btn { width: 100%; text-align: center; }
+.ride-card .btn:disabled { background: var(--primary-soft); border-color: var(--primary-soft); color: var(--primary-dark); cursor: default; }
+.empty-text { grid-column: 1 / -1; padding: 34px 22px; text-align: center; color: var(--muted); background: #fff; border: 1px dashed #b9d5d0; border-radius: var(--radius-lg); }
