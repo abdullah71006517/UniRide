@@ -1,28 +1,19 @@
+/* Basic global style */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
-
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; font-family: inherit; }
-img { max-width: 100%; display: block; }
-
-.container {
-  width: min(1200px, 92%);
-  margin: 0 auto;
+.container { width: min(1180px, 92%); margin: 0 auto; }
+.eyebrow {
+  display: inline-block; background: var(--primary-soft); color: var(--primary-dark);
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
 }
-
-.btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border: none;
-  border-radius: var(--radius);
-  background: var(--primary);
-  color: #fff;
-  font-weight: 600;
+.btn, .btn-outline {
+  display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 700;
 }
+.btn { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
 .btn:hover { background: var(--primary-dark); }
+.btn-outline { border: 1px solid var(--primary); color: var(--primary); background: #fff; }
+.btn-outline:hover { background: var(--primary-soft); }

@@ -1,14 +1,19 @@
-<section class="map-section">
+<section class="map-section" id="rides">
   <div class="container">
-    <h2>Rides Near You</h2>
-    <p class="map-subtitle">Tomar location theke koto km er vitore ride dekhte chao select koro.</p>
-    <div class="radius-buttons">
-      <button class="radius-btn" data-radius="1">1 km</button>
-      <button class="radius-btn active" data-radius="2">2 km</button>
-      <button class="radius-btn" data-radius="5">5 km</button>
-      <button id="locate-btn" class="btn">My Location</button>
+    <div class="section-head">
+      <span class="eyebrow">Live map</span>
+      <h2>Rides Near You</h2>
+      <p class="map-subtitle">Tomar location theke koto km er vitore ride dekhte chao select koro.</p>
     </div>
-    <div id="ride-map"></div>
-    <p id="map-status" class="map-status">Location permission dile kacher ride dekhabe.</p>
+    <div class="map-card">
+      <div class="radius-buttons" aria-label="Search radius">
+        <button class="radius-btn" data-radius="1">1 km</button>
+        <button class="radius-btn active" data-radius="2">2 km</button>
+        <button class="radius-btn" data-radius="5">5 km</button>
+        <button id="locate-btn" class="btn">◎ My Location</button>
+      </div>
+      <div id="ride-map"></div>
+      <p id="map-status" class="map-status" role="status">Location permission dile kacher ride dekhabe.</p>
+    </div>
   </div>
 </section>
